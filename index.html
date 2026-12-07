@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kompresor Studio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-badge">KS</div>
+                <div>
+                    <h1>KOMPRESOR STUDIO</h1>
+                    <p>Multi-Algorithm Binary Suite</p>
+                </div>
+            </div>
+
+            <div class="dropzone" id="dropzone" onclick="pickFile()">
+                <div class="dz-icon">⬆</div>
+                <div class="dz-title" id="fileName">Pilih Berkas Target</div>
+                <div class="dz-sub" id="fileSize">Klik untuk browse file (.txt, .pdf, .dct, dll)</div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="pickFile()">Browse File</button>
+                <button class="btn btn-ghost" onclick="resetUI()">Reset</button>
+            </div>
+
+            <div class="section-label">PILIH ALGORITMA</div>
+            <div class="algo-group">
+                <label class="algo-card active" data-algo="Huffman">
+                    <input type="radio" name="algo" value="Huffman" checked />
+                    <div>
+                        <strong>Huffman Coding</strong>
+                        <span>Prefix-free binary tree (Lossless)</span>
+                    </div>
+                </label>
+                <label class="algo-card" data-algo="LZ77">
+                    <input type="radio" name="algo" value="LZ77" />
+                    <div>
+                        <strong>LZ77 (LZSS)</strong>
+                        <span>Sliding window 4 KB dictionary</span>
+                    </div>
+                </label>
+                <label class="algo-card" data-algo="RLE">
+                    <input type="radio" name="algo" value="RLE" />
+                    <div>
+                        <strong>RLE (Run-Length)</strong>
+                        <span>Optimal untuk byte berulang</span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="section-label">OPERASI SISTEM BERKAS</div>
+            <button class="btn btn-primary" onclick="runCompress()">⚡ Compress ke .dct</button>
+            <button class="btn btn-dark" onclick="runDecompress()">♻️ Decompress & Verifikasi CRC32</button>
+            <button class="btn btn-outline" onclick="openOutputFolder()">📂 Buka Folder Output</button>
+
+            <div class="status-pill">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">Sistem siap</span>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">UKURAN AWAL</span>
+                    <strong class="kpi-val" id="kpiIn">—</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">UKURAN AKHIR</span>
+                    <strong class="kpi-val" id="kpiOut">—</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">EFISIENSI RUANG</span>
+                    <strong class="kpi-val" id="kpiSaving">—</strong>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">WAKTU EKSEKUSI</span>
+                    <strong class="kpi-val" id="kpiTime">—</strong>
+                </div>
+            </section>
+
+            <section class="integrity-card">
+                <div class="integrity-top">
+                    <span id="crcLabel">CRC32 Checksum: Menunggu eksekusi...</span>
+                    <span class="badge-neutral" id="integrityBadge">Standby</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </section>
+
+            <section class="table-card">
+                <div class="table-header">
+                    <h3>Distribusi Frekuensi Byte & Kode Prefix</h3>
+                    <div class="table-tools">
+                        <input type="text" id="searchInput" placeholder="Filter simbol / bit..."
+                            oninput="filterTable()" />
+                        <span class="pill-count" id="symbolCount">0 simbol unik</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SIMBOL / KARAKTER</th>
+                                <th>DESIMAL / HEX</th>
+                                <th>FREKUENSI</th>
+                                <th>BOBOT</th>
+                                <th>KODE BINER HUFFMAN</th>
+                                <th>BIT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="freqBody">
+                            <tr>
+                                <td colspan="6" class="empty-msg">Jalankan proses kompresi atau dekompresi untuk
+                                    menganalisis distribusi byte...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="console-card" id="consoleLog">
+                <div class="log-line"><span class="ts">[Siap]</span> Kompresor Studio siap digunakan. Pilih berkas
+                    target dan algoritma di sidebar kiri.</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
